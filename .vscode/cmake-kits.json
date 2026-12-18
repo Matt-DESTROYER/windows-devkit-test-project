@@ -1,0 +1,9 @@
+[
+	{
+		"name": "windows-devkit",
+		"compilers": {
+			"C": "C:\\windows-devkit\\bin\\gcc.exe",
+			"CXX": "C:\\windows-devkit\\bin\\g++.exe"
+		}
+	}
+]

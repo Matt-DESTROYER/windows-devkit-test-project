@@ -46,14 +46,18 @@ void player_update(Player* player, float delta_time) {
 		player->y = 600.0f - player->height;
 }
 
-void player_render(SDL_Renderer* renderer, const Player* player) {
-	SDL_FRect rectangle = {
+void player_render(SDL_Renderer* renderer, SDL_Texture* texture, const Player* player) {
+	SDL_FRect source = {
+		0.0f, 0.0f,
+		16.0f, 16.0f
+	};
+
+	SDL_FRect destination = {
 		player->x,
 		player->y,
 		player->width,
 		player->height
 	};
 
-	SDL_SetRenderDrawColor(renderer, 80, 180, 255, 255);
-	SDL_RenderFillRect(renderer, &rectangle);
+	SDL_RenderTexture(renderer, texture, &source, &destination);
 }

@@ -13,6 +13,6 @@ typedef struct Player {
 
 void player_init(Player* player);
 void player_update(Player* player, float delta_time);
-void player_render(SDL_Renderer* renderer, const Player* player);
+void player_render(SDL_Renderer* renderer, SDL_Texture* texture, const Player* player);
 
 #endif
