@@ -10,7 +10,11 @@ set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
-find_package(SDL3 CONFIG REQUIRED COMPONENTS SDL3-static)
+if(WIN32)
+	find_package(SDL3 CONFIG REQUIRED COMPONENTS SDL3-static)
+else()
+	find_package(SDL3 REQUIRED)
+endif()
 find_package(PNG REQUIRED)
 find_package(Freetype REQUIRED)
 
@@ -29,17 +33,28 @@ target_include_directories(arcade-game
 		${PROJECT_SOURCE_DIR}/include
 )
 
-target_link_libraries(arcade-game
-	PRIVATE
-		SDL3::SDL3-static
-		PNG::PNG
-		Freetype::Freetype
-)
+if(WIN32)
+	target_link_libraries(arcade-game
+		PRIVATE
+			SDL3::SDL3-static
+			PNG::PNG
+			Freetype::Freetype
+	)
+else()
+	target_link_libraries(arcade-game
+		PRIVATE
+			SDL3::SDL3
+			PNG::PNG
+			Freetype::Freetype
+	)
+endif()
 
 if(CMAKE_C_COMPILER_ID MATCHES "GNU|CLANG")
-	target_link_options(arcade-game PRIVATE
-		-static
-	)
+	if(WIN32)
+		target_link_options(arcade-game PRIVATE
+			-static
+		)
+	endif()
 
 	target_compile_options(arcade-game PRIVATE
 		-Wall
